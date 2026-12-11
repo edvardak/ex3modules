@@ -16,9 +16,9 @@
 #
 # Authors: James D. Trotter <james@simula.no>
 #
-# pybind11-2.8.1
+# pybind11-2.13.6
 
-pybind11-version = 2.8.1
+pybind11-version = 2.13.6
 pybind11 = pybind11-$(pybind11-version)
 $(pybind11)-description = Seamless operability between C++11 and Python
 $(pybind11)-url = https://github.com/pybind/pybind11

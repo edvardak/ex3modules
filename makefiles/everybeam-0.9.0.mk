@@ -18,11 +18,11 @@
 #
 # everybeam-0.8.0
 
-everybeam-version = 0.8.0
+everybeam-version = 0.9.0
 everybeam = everybeam-$(everybeam-version)
 $(everybeam)-description = Library to compute beam responses for a variety of radio telescopes
 $(everybeam)-url = https://git.astron.nl/RD/EveryBeam
-$(everybeam)-srcurl = https://git.astron.nl/RD/EveryBeam/-/archive/v0.8.0/EveryBeam-v0.8.0.tar.gz
+$(everybeam)-srcurl = https://git.astron.nl/RD/EveryBeam/-/archive/v0.9.0/EveryBeam-v0.9.0.tar.gz
 $(everybeam)-builddeps = $(cmake) $(casacore) $(gsl) $(fftw) $(hdf5) $(blas) $(libxml2) $(python) $(eigen)
 $(everybeam)-prereqs = $(casacore) $(gsl) $(fftw) $(hdf5) $(blas) $(libxml2) $(python)
 $(everybeam)-src = $(pkgsrcdir)/$(notdir $($(everybeam)-srcurl))

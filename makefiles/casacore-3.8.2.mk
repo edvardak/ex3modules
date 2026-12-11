@@ -16,13 +16,13 @@
 #
 # Authors: James D. Trotter <james@simula.no>
 #
-# casacore-3.7.1
+# casacore-3.8.2
 
-casacore-version = 3.7.1
+casacore-version = 3.8.2
 casacore = casacore-$(casacore-version)
 $(casacore)-description =  Suite of C++ libraries for radio astronomy data processing 
 $(casacore)-url = https://github.com/casacore/casacore
-$(casacore)-srcurl = https://github.com/casacore/casacore/archive/refs/tags/v3.7.1.tar.gz
+$(casacore)-srcurl = https://github.com/casacore/casacore/archive/refs/tags/v3.8.2.tar.gz
 $(casacore)-builddeps = $(cmake) $(bison) $(flex) $(blas) $(cfitsio) $(wcslib) $(gsl) $(fftw) $(hdf5) $(boost-python) $(python) $(python-numpy) $(ncurses)
 $(casacore)-prereqs = $(blas) $(cfitsio) $(wcslib) $(fftw) $(gsl) $(hdf5) $(python) $(boost-python) $(python-numpy) $(ncurses)
 $(casacore)-src = $(pkgsrcdir)/casacore-$(notdir $($(casacore)-srcurl))
@@ -61,7 +61,8 @@ $($(casacore)-prefix)/.pkgbuild: $(modulefilesdir)/.markerfile $$(foreach dep,$$
 			-DCMAKE_INSTALL_PREFIX=$($(casacore)-prefix) \
 			-DCMAKE_INSTALL_LIBDIR=lib \
 			-DCMAKE_BUILD_TYPE=Release \
-                        -DBUILD_PYTHON3=YES -DPython3_EXECUTABLE="$${PYTHON_ROOT}/bin/python3" && \
+			-DBUILD_PYTHON3=YES \
+			-DPython3_EXECUTABLE="$${PYTHON_ROOT}/bin/python3" && \
 		$(MAKE)
 	@touch $@
 
