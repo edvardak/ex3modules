@@ -16,13 +16,13 @@
 #
 # Authors: James D. Trotter <james@simula.no>
 #
-# python-casacore-3.8.2
+# python-casacore-3.8.1
 
-python-casacore-version = 3.8.2
+python-casacore-version = 3.8.1
 python-casacore = python-casacore-$(python-casacore-version)
 $(python-casacore)-description = Python bindings for casacore, a library used in radio astronomy 
 $(python-casacore)-url = https://github.com/casacore/python-casacore
-$(python-casacore)-srcurl = https://files.pythonhosted.org/packages/24/93/2ccc937c1609d1ab051b6ca86b51983b94d79f9f097558ba11c9023d74e3/python_casacore-3.8.2.tar.gz
+$(python-casacore)-srcurl = https://files.pythonhosted.org/packages/66/61/96bbc8e1c9751bc83a70a9e94154b9bff3633a56584c00c374dfb1591df1/python_casacore-3.8.1.tar.gz
 $(python-casacore)-src = $(pkgsrcdir)/$(notdir $($(python-casacore)-srcurl))
 $(python-casacore)-builddeps = $(python) $(python-pip) $(casacore) $(boost-python) $(python-numpy) $(cfitsio) $(wcslib)
 $(python-casacore)-prereqs = $(python) $(casacore) $(boost-python) $(python-numpy) $(cfitsio) $(wcslib)

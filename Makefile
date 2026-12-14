@@ -790,7 +790,7 @@ pkgs := $(pkgs) \
 	python-babel-2.8.0 \
 	python-beniget-0.4.1 \
 	python-breathe-4.13.1 \
-	python-casacore-3.8.2 \
+	python-casacore-3.8.1 \
 	python-certifi-2020.6.20 \
 	python-cffi-1.14.3 \
 	python-chardet-3.0.4 \
