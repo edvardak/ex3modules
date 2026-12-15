@@ -16,14 +16,14 @@
 #
 # Authors: James D. Trotter <james@simula.no>
 #
-# everybeam-0.8.0
+# everybeam-0.9.0
 
 everybeam-version = 0.9.0
 everybeam = everybeam-$(everybeam-version)
 $(everybeam)-description = Library to compute beam responses for a variety of radio telescopes
 $(everybeam)-url = https://git.astron.nl/RD/EveryBeam
-$(everybeam)-srcurl = https://git.astron.nl/RD/EveryBeam/-/archive/v0.9.0/EveryBeam-v0.9.0.tar.gz
-$(everybeam)-builddeps = $(cmake) $(casacore) $(gsl) $(fftw) $(hdf5) $(blas) $(libxml2) $(python) $(eigen)
+$(everybeam)-srcurl = https://git.astron.nl/RD/EveryBeam/-/archive/v$(everybeam-version)/EveryBeam-v$(everybeam-version).tar.gz
+$(everybeam)-builddeps = $(cmake) $(casacore) $(gsl) $(fftw) $(hdf5) $(blas) $(libxml2) $(python)
 $(everybeam)-prereqs = $(casacore) $(gsl) $(fftw) $(hdf5) $(blas) $(libxml2) $(python)
 $(everybeam)-src = $(pkgsrcdir)/$(notdir $($(everybeam)-srcurl))
 $(everybeam)-srcdir = $(pkgsrcdir)/$(everybeam)
@@ -31,8 +31,29 @@ $(everybeam)-builddir = $($(everybeam)-srcdir)/build
 $(everybeam)-modulefile = $(modulefilesdir)/$(everybeam)
 $(everybeam)-prefix = $(pkgdir)/$(everybeam)
 
+$(everybeam)-aocommon-srcurl = https://gitlab.com/aroffringa/aocommon/-/archive/97bbc3e3b6dcd9b392271ec45d0c528a62e530ab/aocommon-97bbc3e3b6dcd9b392271ec45d0c528a62e530ab.tar.gz
+$(everybeam)-schaapcommon-srcurl = https://git.astron.nl/RD/schaapcommon/-/archive/4b2eda4c42e55c0bd5717f04f6bdf35676ad19b5/schaapcommon-4b2eda4c42e55c0bd5717f04f6bdf35676ad19b5.tar.gz
+$(everybeam)-eigen-srcurl = https://gitlab.com/libeigen/eigen/-/archive/3147391d946bb4b6c68edd901f2add6ac1f31f8c/eigen-3147391d946bb4b6c68edd901f2add6ac1f31f8c.tar.gz
+$(everybeam)-pybind11-srcurl = https://github.com/pybind/pybind11/archive/741d86f2e3527b667ba85d273a5eea19a0978ef5.tar.gz
+$(everybeam)-aocommon-src = $(pkgsrcdir)/$(everybeam)-aocommon.tar.gz
+$(everybeam)-schaapcommon-src = $(pkgsrcdir)/$(everybeam)-schaapcommon.tar.gz
+$(everybeam)-eigen-src = $(pkgsrcdir)/$(everybeam)-eigen.tar.gz
+$(everybeam)-pybind11-src = $(pkgsrcdir)/$(everybeam)-pybind11.tar.gz
+
 $($(everybeam)-src): $(dir $($(everybeam)-src)).markerfile
 	$(CURL) $(curl_options) --output $@ $($(everybeam)-srcurl)
+
+$($(everybeam)-aocommon-src): $(dir $($(everybeam)-src)).markerfile
+	$(CURL) $(curl_options) --output $@ $($(everybeam)-aocommon-srcurl)
+
+$($(everybeam)-schaapcommon-src): $(dir $($(everybeam)-src)).markerfile
+	$(CURL) $(curl_options) --output $@ $($(everybeam)-schaapcommon-srcurl)
+
+$($(everybeam)-eigen-src): $(dir $($(everybeam)-src)).markerfile
+	$(CURL) $(curl_options) --output $@ $($(everybeam)-eigen-srcurl)
+
+$($(everybeam)-pybind11-src): $(dir $($(everybeam)-src)).markerfile
+	$(CURL) $(curl_options) --output $@ $($(everybeam)-pybind11-srcurl)
 
 $($(everybeam)-srcdir)/.markerfile:
 	$(INSTALL) -d $(dir $@) && touch $@
@@ -40,19 +61,13 @@ $($(everybeam)-srcdir)/.markerfile:
 $($(everybeam)-prefix)/.markerfile:
 	$(INSTALL) -d $(dir $@) && touch $@
 
-$($(everybeam)-prefix)/.pkgunpack: $$($(everybeam)-src) $($(everybeam)-srcdir)/.markerfile $($(everybeam)-prefix)/.markerfile $$(foreach dep,$$($(everybeam)-builddeps),$(modulefilesdir)/$$(dep))
-	tar -C $($(everybeam)-srcdir) --strip-components 1 -xz -f $<
-	rmdir $($(everybeam)-srcdir)/external/eigen
-	ln -s $($(eigen)-srcdir) $($(everybeam)-srcdir)/external/eigen
-	git clone https://gitlab.com/aroffringa/aocommon.git $($(everybeam)-srcdir)/external/aocommon && \
-	    cd $($(everybeam)-srcdir)/external/aocommon && \
-	    git checkout 7120f199
-	git clone https://git.astron.nl/RD/schaapcommon.git $($(everybeam)-srcdir)/external/schaapcommon && \
-	    cd $($(everybeam)-srcdir)/external/schaapcommon && \
-	    git checkout 3d5fcfaf
-	git clone https://github.com/pybind/pybind11 $($(everybeam)-srcdir)/external/pybind11 && \
-	    cd $($(everybeam)-srcdir)/external/pybind11 && \
-	    git checkout 741d86f2
+$($(everybeam)-prefix)/.pkgunpack: $$($(everybeam)-src) $$($(everybeam)-aocommon-src) $$($(everybeam)-schaapcommon-src) $$($(everybeam)-eigen-src) $$($(everybeam)-pybind11-src) $($(everybeam)-srcdir)/.markerfile $($(everybeam)-prefix)/.markerfile $$(foreach dep,$$($(everybeam)-builddeps),$(modulefilesdir)/$$(dep))
+	tar -C $($(everybeam)-srcdir) --strip-components 1 -xz -f $($(everybeam)-src)
+	$(INSTALL) -d $(addprefix $($(everybeam)-srcdir)/external/,aocommon schaapcommon eigen pybind11)
+	tar -C $($(everybeam)-srcdir)/external/aocommon --strip-components 1 -xz -f $($(everybeam)-aocommon-src)
+	tar -C $($(everybeam)-srcdir)/external/schaapcommon --strip-components 1 -xz -f $($(everybeam)-schaapcommon-src)
+	tar -C $($(everybeam)-srcdir)/external/eigen --strip-components 1 -xz -f $($(everybeam)-eigen-src)
+	tar -C $($(everybeam)-srcdir)/external/pybind11 --strip-components 1 -xz -f $($(everybeam)-pybind11-src)
 	@touch $@
 
 $($(everybeam)-prefix)/.pkgpatch: $(modulefilesdir)/.markerfile $$(foreach dep,$$($(everybeam)-builddeps),$(modulefilesdir)/$$(dep)) $($(everybeam)-prefix)/.pkgunpack
@@ -131,4 +146,5 @@ $(everybeam)-clean:
 	rm -rf $($(everybeam)-builddir)
 	rm -rf $($(everybeam)-srcdir)
 	rm -rf $($(everybeam)-src)
+	rm -rf $($(everybeam)-aocommon-src) $($(everybeam)-schaapcommon-src) $($(everybeam)-eigen-src) $($(everybeam)-pybind11-src)
 $(everybeam): $(everybeam)-src $(everybeam)-unpack $(everybeam)-patch $(everybeam)-build $(everybeam)-check $(everybeam)-install $(everybeam)-modulefile
