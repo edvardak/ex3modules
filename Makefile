@@ -632,6 +632,7 @@ pkgs := $(pkgs) \
 	libceed-0.11.0 \
 	libcerf-1.13 \
 	libcheck-0.15.2 \
+	libdeflate-1.27 \
 	libdmx-1.1.4 \
 	libdrm-2.4.107 \
 	libdwarf-0.7.0 \
